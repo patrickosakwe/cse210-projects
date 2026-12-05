@@ -11,6 +11,12 @@ public class SimpleGoal : Goal
 
     public override int RecordEvent()
     {
+        if (!_isComplete)
+        {
+            _isComplete = true;
+            return GetPoints();
+        }
+
         return 0;
     }
 
@@ -21,6 +27,6 @@ public class SimpleGoal : Goal
 
     public override string GetStringRepresentation()
     {
-        return "";
+        return $"SimpleGoal|{GetShortName()}|{GetDescription()}|{GetPoints()}|{_isComplete}";
     }
 }

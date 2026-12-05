@@ -16,21 +16,35 @@ public class ChecklistGoal : Goal
 
     public override int RecordEvent()
     {
+        if (_amountCompleted < _target)
+        {
+            _amountCompleted++;
+
+            int pointsEarned = GetPoints();
+
+            if (_amountCompleted == _target)
+            {
+                pointsEarned += _bonus;
+            }
+
+            return pointsEarned;
+        }
+
         return 0;
     }
 
     public override bool IsComplete()
     {
-        return false;
+        return _amountCompleted >= _target;
     }
 
     public override string GetDetailsString()
     {
-        return base.GetDetailsString();
+        return $"{base.GetDetailsString()} -- Completed {_amountCompleted}/{_target} times";
     }
 
     public override string GetStringRepresentation()
     {
-        return "";
+        return $"ChecklistGoal|{GetShortName()}|{GetDescription()}|{GetPoints()}|{_target}|{_amountCompleted}|{_bonus}";
     }
 }
